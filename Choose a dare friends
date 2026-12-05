@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose a Dare 😈 | Made by Aniket</title>
+  <style>
+    :root {
+      --bg: #07070a;
+      --card: #12121a;
+      --accent: #ff2a5f;
+      --accent-glow: rgba(255, 42, 95, 0.55);
+      --toxic: #a8ff35;
+      --whatsapp: #25D366;
+      --text: #f5f6fa;
+      --muted: #8c92a4;
+      --border: #252536;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Animated creepy background fog/grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 42, 95, 0.12), transparent 65%),
+                  radial-gradient(circle at 80% 80%, rgba(168, 255, 53, 0.06), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseBg 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      0% { opacity: 0.6; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* =========================================
+       STAGE 1 & 2: INTRO & CRAZY TRANSITION
+       ========================================= */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    #aniket-credit {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: 0;
+      text-shadow: 0 0 15px rgba(255, 42, 95, 0.8);
+      animation: creditFlash 1.1s ease-in-out forwards;
+    }
+
+    #aniket-credit span {
+      color: var(--accent);
+    }
+
+    @keyframes creditFlash {
+      0% { opacity: 0; transform: scale(0.85); filter: blur(6px); }
+      25% { opacity: 1; transform: scale(1); filter: blur(0); }
+      75% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.4); filter: blur(10px); }
+    }
+
+    /* Crazy Horror/Glitch Blast */
+    #horror-blast {
+      position: absolute;
+      font-size: clamp(2.4rem, 8vw, 4.5rem);
+      font-weight: 950;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--accent);
+      letter-spacing: 2px;
+      opacity: 0;
+      text-shadow: 3px 0 #00fff9, -3px 0 #ff00c1, 0 0 30px var(--accent);
+    }
+
+    .blast-active {
+      animation: horrorSlam 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes horrorSlam {
+      0% { opacity: 0; transform: scale(3.5) rotate(-6deg); filter: blur(12px); }
+      20% { opacity: 1; transform: scale(0.95) rotate(2deg); filter: blur(0); }
+      30% { transform: translate(-6px, 4px) skewX(12deg); }
+      40% { transform: translate(6px, -4px) skewX(-12deg); }
+      50% { transform: translate(-4px, -2px) scale(1.05); }
+      65% { opacity: 1; transform: scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: scale(0.9) translateY(-40px); }
+    }
+
+    /* Screen Shake Utility */
+    .shake-screen {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-3px, 1px, 0); }
+      20%, 80% { transform: translate3d(5px, -2px, 0); }
+      30%, 50%, 70% { transform: translate3d(-7px, 3px, 0); }
+      40%, 60% { transform: translate3d(7px, -3px, 0); }
+    }
+
+    /* =========================================
+       STAGE 3: MAIN GAME CONTAINER
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 470px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .container.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .creator-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    h1.glitch-title {
+      font-size: clamp(2.1rem, 7vw, 2.8rem);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-shadow: 2px 2px 0px var(--accent), -2px -1px 0px #00e5ff;
+      animation: subtleGlitch 3.5s infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes subtleGlitch {
+      0%, 92%, 100% { transform: translate(0); text-shadow: 2px 2px 0px var(--accent), -2px -1px 0px #00e5ff; }
+      94% { transform: translate(-3px, 1px); text-shadow: -3px 0 var(--toxic), 3px 0 var(--accent); }
+      96% { transform: translate(3px, -2px); text-shadow: 3px 0 #00e5ff, -3px 0 var(--accent); }
+      98% { transform: translate(-2px, -1px); }
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    /* Category Pills */
+    .categories {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn.selected, .cat-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Dare Card (Screenshot + Quest Animation) */
+    .dare-card {
+      background: linear-gradient(160deg, #161622 0%, #0e0e14 100%);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+    }
+
+    .dare-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 28px rgba(255, 42, 95, 0.25);
+    }
+
+    .dare-card.spinning {
+      border-color: var(--toxic);
+      box-shadow: 0 0 25px rgba(168, 255, 53, 0.3);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      background: rgba(255, 42, 95, 0.16);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 50px;
+    }
+
+    .quest-id {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--toxic);
+      font-family: monospace;
+    }
+
+    #dare-text {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.45;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+      transition: opacity 0.15s;
+    }
+
+    .dare-pop {
+      animation: darePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes darePop {
+      0% { transform: scale(0.75); opacity: 0.3; }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Quest Status Meter */
+    .quest-bar {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--toxic);
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--toxic);
+    }
+
+    /* Main Action Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    button.primary-btn {
+      background: linear-gradient(90deg, #ff2a5f, #ff5e3a);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: 15px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(255, 42, 95, 0.4);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    button.primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 42, 95, 0.6);
+    }
+
+    button.primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    button.primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .share-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+    }
+
+    button.share-btn {
+      padding: 14px 12px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    button.share-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    button.share-btn:active {
+      transform: scale(0.97);
+    }
+
+    .whatsapp-btn {
+      background: var(--whatsapp);
+      color: #06180d;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+    }
+
+    .copy-btn {
+      background: #1f1f2e;
+      color: var(--text);
+      border: 1px solid var(--border) !important;
+    }
+
+    /* Custom Dare Input */
+    .custom-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .add-btn {
+      background: #252536;
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      background: var(--toxic);
+      color: #07070a;
+      font-weight: 900;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(168, 255, 53, 0.4);
+      z-index: 1000;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO & HORROR ANIMATION OVERLAY -->
+  <div id="intro-screen">
+    <div id="aniket-credit">Made by <span>Aniket</span></div>
+    <div id="horror-blast">CHOOSE A DARE 😈</div>
+  </div>
+
+  <!-- MAIN GAME INTERFACE -->
+  <div class="container" id="main-app">
+    <div class="creator-pill">⚡ Made by Aniket</div>
+    <h1 class="glitch-title">CHOOSE A DARE 😈</h1>
+    <p class="subtitle">Spin a stinky quest, screenshot proof, or drop it on WhatsApp.</p>
+
+    <!-- Category Selector -->
+    <div class="categories">
+      <button class="cat-btn selected" onclick="setCategory('all', this)">🎲 All Chaos</button>
+      <button class="cat-btn" onclick="setCategory('stinky', this)">🤢 Stinky & Weird</button>
+      <button class="cat-btn" onclick="setCategory('phone', this)">📱 Phone Risk</button>
+      <button class="cat-btn" onclick="setCategory('social', this)">🗣️ Group Quest</button>
+    </div>
+
+    <!-- Screenshot-Ready Quest Card -->
+    <div class="dare-card" id="dare-card">
+      <div class="card-top">
+        <span class="badge" id="category-badge">AWAITING VICTIM</span>
+        <span class="quest-id" id="quest-id">#QUEST-00</span>
+      </div>
+
+      <div id="dare-text">Tap "ROLL MY DARE" to lock in your fate...</div>
+
+      <div class="quest-bar">
+        <span><span class="status-dot"></span><span id="quest-status">Ready to spin</span></span>
+        <span>Choose A Dare • Aniket</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="btn-group">
+      <button class="primary-btn" id="spin-btn" onclick="spinDareQuest()">🎰 Roll My Dare</button>
+      
+      <div class="share-row">
+        <button class="share-btn whatsapp-btn" onclick="shareWhatsApp()">
+          💬 Send to WhatsApp
+        </button>
+        <button class="share-btn copy-btn" onclick="copyDare()">
+          📋 Copy Link
+        </button>
+      </div>
+    </div>
+
+    <!-- Custom Dare Creator -->
+    <div class="custom-box">
+      <input type="text" id="custom-input" placeholder="Write a custom stinky dare..." maxlength="140" />
+      <button class="add-btn" onclick="useCustomDare()">Lock In</button>
+    </div>
+  </div>
+
+  <div id="toast">Copied dare & link!</div>
+
+  <script>
+    const dares = [
+      // Stinky & Weird
+      { cat: 'stinky', label: '🤢 STINKY & WEIRD', text: 'Smell the inside of your shoe right now and rate the stench out of 10 in a voice note.' },
+      { cat: 'stinky', label: '🤢 STINKY & WEIRD', text: 'Mix ketchup, a drop of milk (or water), and salt on a spoon and eat it on video.' },
+      { cat: 'stinky', label: '🤢 STINKY & WEIRD', text: 'Wear dirty or mismatched socks on your hands for 20 minutes and send a selfie.' },
+      { cat: 'stinky', label: '🤢 STINKY & WEIRD', text: 'Bite into a raw onion slice or lemon wedge without blinking or making a face.' },
+      { cat: 'stinky', label: '🤢 STINKY & WEIRD', text: 'Sniff your own armpit right now and confess honestly in the group chat how bad it is.' },
+      { cat: 'stinky', label: '🤢 STINKY & WEIRD', text: 'Put an ice cube down the back of your shirt and record yourself until it melts.' },
+      { cat: 'stinky', label: '🤢 STINKY & WEIRD', text: 'Lick your own elbow on video for 5 full seconds trying your absolute hardest.' },
+
+      // Phone Chaos
+      { cat: 'phone', label: '📱 PHONE RISK', text: 'Drop the 5th photo in your camera roll into the WhatsApp group with zero explanation.' },
+      { cat: 'phone', label: '📱 PHONE RISK', text: 'Text your 3rd recent chat: "I accidentally hid the evidence, bring a shovel" & screenshot their reply.' },
+      { cat: 'phone', label: '📱 PHONE RISK', text: 'Post a 0.5x zoomed-in forehead selfie on your WhatsApp Status for 1 full hour.' },
+      { cat: 'phone', label: '📱 PHONE RISK', text: 'Screen-record your recent YouTube or Google search history and share it.' },
+      { cat: 'phone', label: '📱 PHONE RISK', text: 'Let the friend who sent you this link pick your WhatsApp DP for the next 24 hours.' },
+
+      // Public / Group Quest
+      { cat: 'social', label: '🗣️ GROUP QUEST', text: 'Send a 10-second voice note singing the chorus of your most embarrassing guilty-pleasure song.' },
+      { cat: 'social', label: '🗣️ GROUP QUEST', text: 'Do 15 pushups right now while grunting and counting out loud in a voice message.' },
+      { cat: 'social', label: '🗣️ GROUP QUEST', text: 'Speak in a terrible fake villain accent for your next 3 voice notes.' },
+      { cat: 'social', label: '🗣️ GROUP QUEST', text: 'Open your window or step outside and yell "I LOVE SMELLY SOCKS!" loud enough to hear on video.' },
+      { cat: 'social', label: '🗣️ GROUP QUEST', text: 'Draw a unibrow and mustache on your face with a pen and keep it for 1 hour.' }
+    ];
+
+    let currentCategory = 'all';
+    let currentDareText = '';
+    let isSpinning = false;
+
+    // 1. INTRO SEQUENCE (1s "Made by Aniket" -> Crazy Horror Title -> Main App)
+    window.addEventListener('DOMContentLoaded', () => {
+      const introScreen = document.getElementById('intro-screen');
+      const horrorBlast = document.getElementById('horror-blast');
+      const mainApp = document.getElementById('main-app');
+
+      // Check if opened via a shared friend's dare link (?dare=...)
+      const params = new URLSearchParams(window.location.search);
+      const sharedDare = params.get('dare');
+
+      // At 1.05 seconds, trigger the crazy horror title blast + screen shake
+      setTimeout(() => {
+        horrorBlast.classList.add('blast-active');
+        document.body.classList.add('shake-screen');
+      }, 1050);
+
+      // At 2.15 seconds, fade out intro overlay and reveal the game
+      setTimeout(() => {
+        introScreen.style.transition = 'opacity 0.4s ease';
+        introScreen.style.opacity = '0';
+        mainApp.classList.add('revealed');
+        document.body.classList.remove('shake-screen');
+
+        // Load shared dare if they clicked someone else's link
+        if (sharedDare) {
+          lockInDare(decodeURIComponent(sharedDare), '🔥 FRIEND CHALLENGE', '#CHALLENGE');
+        }
+      }, 2150);
+
+      // Remove intro layer from DOM flow after fade
+      setTimeout(() => {
+        introScreen.style.display = 'none';
+      }, 2600);
+    });
+
+    function setCategory(cat, btnElement) {
+      if (isSpinning) return;
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('selected'));
+      btnElement.classList.add('selected');
+      spinDareQuest();
+    }
+
+    // 2. SLOT-MACHINE QUEST ANIMATION WHEN CHOOSING A DARE
+    function spinDareQuest() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const filtered = currentCategory === 'all'
+        ? dares
+        : dares.filter(d => d.cat === currentCategory);
+
+      let finalChoice;
+      do {
+        finalChoice = filtered[Math.floor(Math.random() * filtered.length)];
+      } while (filtered.length > 1 && finalChoice.text === currentDareText);
+
+      const card = document.getElementById('dare-card');
+      const dareTextEl = document.getElementById('dare-text');
+      const badgeEl = document.getElementById('category-badge');
+      const statusEl = document.getElementById('quest-status');
+      const spinBtn = document.getElementById('spin-btn');
+
+      card.classList.remove('active');
+      card.classList.add('spinning');
+      spinBtn.disabled = true;
+      badgeEl.innerText = '⚡ ROLLING FATE...';
+      statusEl.innerText = 'Selecting quest...';
+
+      let ticks = 0;
+      const maxTicks = 14;
+      const interval = setInterval(() => {
+        const randomPreview = dares[Math.floor(Math.random() * dares.length)];
+        dareTextEl.innerText = randomPreview.text;
+        ticks++;
+
+        if (ticks >= maxTicks) {
+          clearInterval(interval);
+          card.classList.remove('spinning');
+          spinBtn.disabled = false;
+          isSpinning = false;
+
+          const questNum = '#Q-' + Math.floor(10 + Math.random() * 89);
+          lockInDare(finalChoice.text, finalChoice.label, questNum);
+        }
+      }, 75);
+    }
+
+    function lockInDare(text, badgeLabel, questCode) {
+      currentDareText = text;
+      const card = document.getElementById('dare-card');
+      const dareTextEl = document.getElementById('dare-text');
+
+      document.getElementById('category-badge').innerText = badgeLabel;
+      document.getElementById('quest-id').innerText = questCode;
+      document.getElementById('quest-status').innerText = 'LOCKED IN • Send proof!';
+
+      dareTextEl.innerText = currentDareText;
+      dareTextEl.classList.remove('dare-pop');
+   
